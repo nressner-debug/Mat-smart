@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f4ed">
+  <meta name="description" content="MatSmart hjälper dig planera billigare middagar och smartare inköp.">
+  <title>MatSmart – Ät gott. Handla smart.</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="MatSmart startsida"><span class="brand-mark">🥑</span><span>Mat<span>Smart</span></span></a>
+    <div class="top-actions"><span class="save-state" id="saveState">Sparas på din enhet</span><button class="icon-btn" id="settingsShortcut" aria-label="Inställningar">⚙</button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">SMARTARE VARDAG, GODARE MAT</p>
+        <h1>Ät gott.<br><em>Handla smart.</em></h1>
+        <p>Planera veckans middagar efter din budget, dina favoriter och butikernas erbjudanden.</p>
+        <button class="primary-btn" id="startPlanning">Planera min vecka <span>→</span></button>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="art-circle"></div><div class="art-leaf">🥬</div><div class="art-tomato">🍅</div><div class="art-avocado">🥑</div></div>
+    </section>
+
+    <nav class="tabs" aria-label="Huvudnavigation">
+      <button class="tab active" data-tab="overview">Översikt</button>
+      <button class="tab" data-tab="offers">Erbjudanden <span id="offerCount" class="count">0</span></button>
+      <button class="tab" data-tab="recipes">Recept</button>
+      <button class="tab" data-tab="week">Veckomeny</button>
+      <button class="tab" data-tab="list">Inköpslista</button>
+    </nav>
+
+    <section class="view active" id="view-overview">
+      <div class="section-heading"><div><p class="eyebrow">DIN MATPLAN</p><h2>Veckan börjar här</h2></div><span class="date-chip" id="weekLabel"></span></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon">🗓️</span><span class="stat-label">Veckans middagar</span><strong id="statMeals">0 / 7</strong></article>
+        <article class="stat-card"><span class="stat-icon">💚</span><span class="stat-label">Veckobudget</span><strong id="statBudget">500 kr</strong></article>
+        <article class="stat-card"><span class="stat-icon">🛒</span><span class="stat-label">Inköpslista</span><strong id="statItems">0 varor</strong></article>
+      </div>
+      <div class="section-heading compact"><div><p class="eyebrow">SNABBGENVÄGAR</p><h2>Vad vill du göra?</h2></div></div>
+      <div class="quick-grid">
+        <button class="quick-card" data-go="offers"><span>🏷️</span><b>Se erbjudanden</b><small>Hitta veckans fynd</small></button>
+        <button class="quick-card" data-go="recipes"><span>🍲</span><b>Hitta recept</b><small>Efter dina preferenser</small></button>
+        <button class="quick-card" data-go="week"><span>📅</span><b>Skapa veckomeny</b><small>Sju middagar på ett klick</small></button>
+        <button class="quick-card" data-go="list"><span>🧺</span><b>Inköpslista</b><small>Allt du behöver</small></button>
+      </div>
+      <div class="notice"><span>💡</span><div><b>Tips!</b><p>Välj dina butiker och matpreferenser under Inställningar så kan MatSmart anpassa recepten efter dig.</p></div></div>
+    </section>
+
+    <section class="view" id="view-offers">
+      <div class="section-heading"><div><p class="eyebrow">FYNDA SMART</p><h2>Butikernas erbjudanden</h2><p class="subtext">Verifierade kampanjer som du importerar eller ansluter via en datakälla.</p></div></div>
+      <div class="store-pills" id="offerStoreFilter"></div>
+      <div class="data-status" id="offerStatus"></div><div class="live-connect"><div><b>⚡ Hämta live-erbjudanden</b><p>Anslut Primats kostnadsfria API-nyckel och ange ort eller postnummer.</p></div><button class="secondary-btn" id="fetchLiveOffers">Hämta nu</button></div>
+      <div class="toolbar"><input id="offerSearch" type="search" placeholder="Sök bland erbjudanden…" aria-label="Sök erbjudanden"><label class="upload-btn">＋ Importera erbjudanden<input id="offerFile" type="file" accept=".json,application/json" hidden></label></div>
+      <div class="offer-grid" id="offerGrid"></div>
+      <div class="empty-state" id="offerEmpty"><div>🏷️</div><h3>Inga verifierade erbjudanden ännu</h3><p>Vi visar hellre tomt än hittar på priser. Importera en JSON-fil med erbjudanden från en tillåten källa, eller öppna butikernas egna erbjudandesidor.</p><div class="source-links"><a href="https://www.ica.se/erbjudanden/" target="_blank" rel="noopener">ICA ↗</a><a href="https://www.willys.se/erbjudanden/butik" target="_blank" rel="noopener">Willys ↗</a><a href="https://www.lidl.se/c/veckans-erbjudanden/s10018467" target="_blank" rel="noopener">Lidl ↗</a><a href="https://www.coop.se/handla/erbjudanden/" target="_blank" rel="noopener">Coop ↗</a><a href="https://www.hemkop.se/erbjudanden" target="_blank" rel="noopener">Hemköp ↗</a><a href="https://www.citygross.se/erbjudanden" target="_blank" rel="noopener">City Gross ↗</a></div><button class="secondary-btn" id="downloadExample">Hämta JSON-mall</button></div>
+    </section>
+
+    <section class="view" id="view-recipes">
+      <div class="section-heading"><div><p class="eyebrow">GOD MAT PÅ DINA VILLKOR</p><h2>Hitta ditt recept</h2><p class="subtext">Välj flera filter – recepten uppdateras direkt.</p></div></div>
+      <div class="filter-panel">
+        <div class="filter-group"><h3>Pris & näring</h3><div class="chips" id="filters-nutrition"></div></div>
+        <div class="filter-group"><h3>Matpreferenser</h3><div class="chips" id="filters-diet"></div></div>
+        <div class="filter-group"><h3>Vardag</h3><div class="chips" id="filters-life"></div></div>
+      </div>
+      <div class="recipe-toolbar"><span id="recipeCount">0 recept</span><select id="recipeSort" aria-label="Sortera recept"><option value="match">Bästa matchning</option><option value="time">Snabbast först</option><option value="cost">Lägst pris först</option><option value="protein">Mest protein</option></select></div>
+      <div class="recipe-grid" id="recipeGrid"></div>
+    </section>
+
+    <section class="view" id="view-week">
+      <div class="section-heading"><div><p class="eyebrow">SJU GODA DAGAR</p><h2>Din veckomeny</h2><p class="subtext">Bygg en meny med dina filter och din budget.</p></div></div>
+      <div class="budget-panel"><label for="budgetInput">Din veckobudget</label><div class="budget-input"><input type="number" id="budgetInput" min="0" step="25" value="500"><span>kr</span><button class="secondary-btn" id="saveBudget">Spara</button></div><small>Receptkostnader är ungefärliga planeringsvärden, inte butikernas livepriser.</small></div>
+      <div class="week-summary"><div><span>Uppskattad veckokostnad</span><strong id="weekCost">0 kr</strong></div><div><span>Budget kvar</span><strong id="budgetLeft">500 kr</strong></div></div>
+      <div class="budget-track"><span id="budgetTrack"></span></div>
+      <button class="primary-btn full" id="generateWeek">✨ Skapa veckomeny automatiskt</button>
+      <div class="week-list" id="weekList"></div>
+    </section>
+
+    <section class="view" id="view-list">
+      <div class="section-heading"><div><p class="eyebrow">REDO FÖR BUTIKEN</p><h2>Inköpslista</h2><p class="subtext">Samlad från veckomenyn – lägg till eller bocka av varor.</p></div><button class="secondary-btn" id="clearChecked">Rensa klara</button></div>
+      <form class="add-item" id="addItemForm"><input id="newItem" placeholder="Lägg till en vara…" required><button class="primary-btn" type="submit">Lägg till</button></form>
+      <div class="list-summary"><span id="listProgress">0 av 0 klara</span><strong id="listCost">Uppskattat: 0 kr</strong></div>
+      <div id="shoppingList"></div>
+    </section>
+
+    <section class="view" id="view-settings">
+      <div class="section-heading"><div><p class="eyebrow">GÖR MATSMART PERSONLIGT</p><h2>Inställningar</h2></div></div>
+      <div class="settings-card"><h3>🏬 Mina butiker</h3><p>Välj kedjor du brukar handla i.</p><div class="store-options" id="storeOptions"></div><label class="field-label" for="specificStore">Specifik butik (valfritt)</label><input id="specificStore" placeholder="T.ex. ICA Maxi Helsingborg"><button class="secondary-btn" id="saveStores">Spara butiker</button></div>
+      <div class="settings-card"><h3>🔌 Live-data från Primat</h3><p>Frivillig anslutning. Skapa en kostnadsfri nyckel hos Primat och använd en <b>publishable key</b> (primat_pk_). Lägg till din webbplatsadress i nyckelns tillåtna origins.</p><label class="field-label" for="primatKey">Publik API-nyckel</label><input id="primatKey" type="password" placeholder="primat_pk_…"><label class="field-label" for="primatPlace">Ort eller postnummer</label><input id="primatPlace" placeholder="T.ex. Helsingborg eller 252 20"><button class="secondary-btn" id="savePrimat">Spara API-inställningar</button><p><a href="https://primat.nu/api" target="_blank" rel="noopener">Primat API och gratisnivå ↗</a></p></div><div class="settings-card"><h3>🥕 Mina preferenser</h3><p>Du kan välja flera samtidigt. Filtren används i recept och veckomeny.</p><div id="settingsFilters"></div></div>
+      <div class="settings-card"><h3>💾 Din data</h3><p>Allt sparas lokalt i den här webbläsaren. Ingen inloggning behövs.</p><button class="secondary-btn" id="exportData">Exportera mina data</button> <button class="danger-btn" id="resetData">Återställ allt</button></div>
+    </section>
+  </main>
+
+  <dialog id="recipeDialog" class="recipe-dialog"><button class="dialog-close" id="closeRecipe" aria-label="Stäng">×</button><div id="recipeDetail"></div></dialog>
+  <footer><a class="brand small" href="#">🥑 Mat<span>Smart</span></a><p>Ät gott. Handla smart. <span>•</span> Dina val stannar på din enhet.</p><small>MatSmart är fristående och inte anslutet till butikskedjorna.</small></footer>
+  <script src="app.js"></script>
+</body>
+</html>

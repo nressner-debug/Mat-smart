@@ -1,0 +1,15 @@
+{
+  "offers": [
+    {
+      "name": "Produktnamn",
+      "store": "Willys",
+      "regularPrice": 30,
+      "offerPrice": 20,
+      "discount": 33,
+      "validUntil": "2026-12-20",
+      "storeName": "Willys butik",
+      "emoji": "🥦",
+      "sourceUrl": "https://exempel.se"
+    }
+  ]
+}
